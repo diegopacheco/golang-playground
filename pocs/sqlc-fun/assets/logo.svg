@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
+  <rect width="900" height="260" rx="28" fill="#0f2a2e"/>
+  <g transform="translate(70,40)">
+    <rect x="0" y="10" width="110" height="140" rx="10" fill="#e9f5f2"/>
+    <rect x="16" y="34" width="70" height="10" rx="4" fill="#0f2a2e"/>
+    <rect x="16" y="58" width="54" height="10" rx="4" fill="#0f2a2e"/>
+    <rect x="16" y="82" width="78" height="10" rx="4" fill="#0f2a2e"/>
+    <text x="55" y="136" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="24" font-weight="800" fill="#0f2a2e">.sql</text>
+    <path d="M118 80 L150 80" stroke="#5ad1b3" stroke-width="8" stroke-linecap="round"/>
+    <path d="M140 66 L156 80 L140 94" fill="none" stroke="#5ad1b3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(240,92)">
+    <text x="0" y="40" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="40" font-weight="800" fill="#5ad1b3">.go</text>
+  </g>
+  <text x="340" y="136" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="88" font-weight="800" fill="#e9f5f2">sqlc<tspan fill="#5ad1b3">-fun</tspan></text>
+  <text x="342" y="190" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="26" fill="#8fb3ad">type-safe go from sql · sqlite</text>
+</svg>
