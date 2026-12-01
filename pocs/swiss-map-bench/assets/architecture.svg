@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="880" viewBox="0 0 1400 880">
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;display=swap'); text{font-family:'Caveat',cursive;fill:#1e2235}</style>
+    <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="11"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3b4060"/></marker>
+  </defs>
+  <rect width="1400" height="880" fill="#fdfcf7"/>
+  <text x="700" y="56" font-size="48" font-weight="700" text-anchor="middle">swiss-map-bench architecture</text>
+
+  <g filter="url(#wobble)" stroke="#3b4060" stroke-width="2.5">
+    <rect x="60" y="100" width="340" height="110" rx="16" fill="#fff9c4"/>
+    <rect x="530" y="100" width="340" height="110" rx="16" fill="#ede7f6"/>
+    <rect x="1000" y="100" width="340" height="110" rx="16" fill="#fbe9e7"/>
+
+    <rect x="40" y="280" width="1320" height="280" rx="18" fill="#e3f2fd"/>
+    <rect x="70" y="350" width="400" height="180" rx="14" fill="#e8f5e9"/>
+    <rect x="500" y="350" width="400" height="180" rx="14" fill="#fff3e0"/>
+    <rect x="930" y="350" width="400" height="180" rx="14" fill="#fce4ec"/>
+
+    <rect x="60" y="650" width="360" height="180" rx="18" fill="#e0f7fa"/>
+    <rect x="520" y="650" width="420" height="180" rx="18" fill="#fff9c4"/>
+    <rect x="1040" y="650" width="320" height="180" rx="18" fill="#e8f5e9"/>
+  </g>
+
+  <g stroke="#3b4060" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M230 210 L230 276"/>
+    <path d="M700 210 L700 276"/>
+    <path d="M240 560 L240 646"/>
+    <path d="M420 740 L516 740"/>
+    <path d="M940 740 L1036 740"/>
+  </g>
+
+  <text x="230" y="148" font-size="34" font-weight="700" text-anchor="middle">scripts/run.sh</text>
+  <text x="230" y="186" font-size="25" text-anchor="middle">go test -bench · -sizes · benchtime</text>
+  <text x="700" y="148" font-size="34" font-weight="700" text-anchor="middle">internal/keys</text>
+  <text x="700" y="186" font-size="25" text-anchor="middle">int64 · string · struct, seeded</text>
+  <text x="1170" y="148" font-size="34" font-weight="700" text-anchor="middle">scripts/setup.sh</text>
+  <text x="1170" y="186" font-size="25" text-anchor="middle">noswissmap probe: rejected</text>
+
+  <text x="1330" y="322" font-size="32" font-weight="700" text-anchor="end">internal/bench  BenchmarkMaps</text>
+  <text x="70" y="322" font-size="25">insert · hit · miss · iterate · delete</text>
+  <text x="270" y="392" font-size="30" font-weight="700" text-anchor="middle">swiss</text>
+  <text x="270" y="430" font-size="23" text-anchor="middle">builtin map[K]V</text>
+  <text x="270" y="462" font-size="23" text-anchor="middle">Swiss table groups of 8</text>
+  <text x="270" y="494" font-size="23" text-anchor="middle">control word per group</text>
+  <text x="700" y="392" font-size="30" font-weight="700" text-anchor="middle">oamap</text>
+  <text x="700" y="430" font-size="23" text-anchor="middle">linear probing, load 0.75</text>
+  <text x="700" y="462" font-size="23" text-anchor="middle">maphash.Comparable</text>
+  <text x="700" y="494" font-size="23" text-anchor="middle">backward-shift delete</text>
+  <text x="1130" y="392" font-size="30" font-weight="700" text-anchor="middle">sorted</text>
+  <text x="1130" y="430" font-size="23" text-anchor="middle">sorted slice of entries</text>
+  <text x="1130" y="462" font-size="23" text-anchor="middle">binary search lookups</text>
+  <text x="1130" y="494" font-size="23" text-anchor="middle">bulk load = append + sort</text>
+
+  <text x="240" y="700" font-size="32" font-weight="700" text-anchor="middle">.run/bench.txt</text>
+  <text x="240" y="740" font-size="24" text-anchor="middle">raw go test output</text>
+  <text x="240" y="774" font-size="24" text-anchor="middle">ns/op + ns/key metric</text>
+  <text x="730" y="700" font-size="32" font-weight="700" text-anchor="middle">cmd/benchsum</text>
+  <text x="730" y="740" font-size="24" text-anchor="middle">internal/report Parse</text>
+  <text x="730" y="774" font-size="24" text-anchor="middle">group by op, key, size</text>
+  <text x="730" y="808" font-size="24" text-anchor="middle">tabwriter Render</text>
+  <text x="1200" y="700" font-size="32" font-weight="700" text-anchor="middle">summary table</text>
+  <text x="1200" y="740" font-size="24" text-anchor="middle">ns/key per impl</text>
+  <text x="1200" y="774" font-size="24" text-anchor="middle">best · swiss/oamap</text>
+</svg>
