@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
+  <rect width="900" height="260" rx="28" fill="#fbf8ff"/>
+  <g stroke="#6b46c1" stroke-width="4" fill="none">
+    <path d="M96 62 L262 122"/>
+    <path d="M96 130 L256 130"/>
+    <path d="M96 198 L262 138"/>
+  </g>
+  <g fill="#e9d8fd" stroke="#6b46c1" stroke-width="4">
+    <rect x="40" y="44" width="56" height="36" rx="8"/>
+    <rect x="40" y="112" width="56" height="36" rx="8"/>
+    <rect x="40" y="180" width="56" height="36" rx="8"/>
+  </g>
+  <circle cx="300" cy="130" r="42" fill="#fed7e2" stroke="#b83280" stroke-width="5"/>
+  <text x="300" y="143" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="36" font-weight="800" fill="#702459">1</text>
+  <text x="380" y="140" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="76" font-weight="800" fill="#44337a">unique</text>
+  <text x="384" y="196" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="26" fill="#4a5568">many strings, one handle</text>
+</svg>
