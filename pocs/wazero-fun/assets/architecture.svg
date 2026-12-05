@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="840" viewBox="0 0 1400 840">
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;display=swap'); text{font-family:'Caveat',cursive;fill:#1e2235}</style>
+    <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3b4060"/></marker>
+  </defs>
+  <rect width="1400" height="840" fill="#fdfcf7"/>
+  <text x="700" y="56" font-size="48" font-weight="700" text-anchor="middle">wazero-fun architecture</text>
+
+  <g filter="url(#wobble)" stroke="#3b4060" stroke-width="2.5">
+    <rect x="60" y="96" width="400" height="170" rx="16" fill="#fce4ec"/>
+    <rect x="540" y="96" width="360" height="170" rx="16" fill="#fff3e0"/>
+    <rect x="980" y="96" width="360" height="170" rx="16" fill="#fff9c4"/>
+    <rect x="60" y="350" width="760" height="190" rx="16" fill="#e0f7fa"/>
+    <rect x="900" y="350" width="440" height="190" rx="16" fill="#ede7f6"/>
+    <rect x="60" y="620" width="1280" height="190" rx="18" fill="#e3f2fd"/>
+    <rect x="100" y="680" width="360" height="110" rx="14" fill="#e8f5e9"/>
+    <rect x="520" y="680" width="360" height="110" rx="14" fill="#fbe9e7"/>
+    <rect x="940" y="680" width="360" height="110" rx="14" fill="#fff9c4"/>
+  </g>
+
+  <g stroke="#3b4060" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M460 181 L536 181"/>
+    <path d="M1160 266 L1120 346"/>
+    <path d="M1060 266 L700 346"/>
+    <path d="M720 266 L560 346"/>
+    <path d="M280 540 L280 676"/>
+    <path d="M560 540 L680 676"/>
+    <path d="M900 445 L824 445"/>
+  </g>
+
+  <text x="260" y="140" font-size="31" font-weight="700" text-anchor="middle">guest/  (Go, own module)</text>
+  <text x="260" y="178" font-size="23" text-anchor="middle">go:wasmexport add · alloc · free · greet</text>
+  <text x="260" y="210" font-size="23" text-anchor="middle">go:wasmimport env log</text>
+  <text x="260" y="242" font-size="23" text-anchor="middle">GOOS=wasip1 -buildmode=c-shared</text>
+
+  <text x="498" y="168" font-size="21" text-anchor="middle">build-</text>
+  <text x="498" y="210" font-size="21" text-anchor="middle">guest.sh</text>
+
+  <text x="720" y="140" font-size="31" font-weight="700" text-anchor="middle">internal/guest</text>
+  <text x="720" y="178" font-size="23" text-anchor="middle">go:embed guest.wasm (1.9 MB)</text>
+  <text x="720" y="210" font-size="23" text-anchor="middle">go:embed sum.wasm (139 B, Rust)</text>
+  <text x="720" y="242" font-size="23" text-anchor="middle">copied from wasmer-go-fun</text>
+
+  <text x="1160" y="140" font-size="31" font-weight="700" text-anchor="middle">main.go</text>
+  <text x="1160" y="178" font-size="23" text-anchor="middle">-name · -runs · -calls</text>
+  <text x="1160" y="210" font-size="23" text-anchor="middle">add, greet, then the</text>
+  <text x="1160" y="242" font-size="23" text-anchor="middle">startup table</text>
+
+  <text x="440" y="392" font-size="31" font-weight="700" text-anchor="middle">internal/host</text>
+  <text x="440" y="430" font-size="23" text-anchor="middle">NewRuntimeConfigCompiler | Interpreter</text>
+  <text x="440" y="462" font-size="23" text-anchor="middle">wasi_snapshot_preview1 + host module env.log</text>
+  <text x="440" y="494" font-size="23" text-anchor="middle">alloc → Memory.Write → greet → Memory.Read → free</text>
+  <text x="440" y="524" font-size="23" text-anchor="middle">exported functions looked up once and cached</text>
+
+  <text x="1120" y="392" font-size="31" font-weight="700" text-anchor="middle">internal/startup</text>
+  <text x="1120" y="430" font-size="23" text-anchor="middle">new runtime + compile + init</text>
+  <text x="1120" y="462" font-size="23" text-anchor="middle">N calls per run</text>
+  <text x="1120" y="494" font-size="23" text-anchor="middle">median of runs per engine</text>
+
+  <text x="1316" y="658" font-size="29" font-weight="700" text-anchor="end">tetratelabs/wazero  (pure Go, CGO_ENABLED=0)</text>
+  <text x="280" y="726" font-size="26" font-weight="700" text-anchor="middle">module instance</text>
+  <text x="280" y="760" font-size="22" text-anchor="middle">_initialize, then exports</text>
+  <text x="700" y="726" font-size="26" font-weight="700" text-anchor="middle">linear memory</text>
+  <text x="700" y="760" font-size="22" text-anchor="middle">strings as (ptr, len)</text>
+  <text x="1120" y="726" font-size="26" font-weight="700" text-anchor="middle">compiler / interpreter</text>
+  <text x="1120" y="760" font-size="22" text-anchor="middle">native arm64 or portable</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
+  <rect width="900" height="260" rx="28" fill="#10162b"/>
+  <g transform="translate(70,40)">
+    <rect x="0" y="0" width="180" height="180" rx="22" fill="#654ff0"/>
+    <text x="90" y="150" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="54" font-weight="800" fill="#ffffff">WA</text>
+    <path d="M60 0 A30 30 0 0 0 120 0 Z" fill="#10162b"/>
+    <circle cx="150" cy="40" r="16" fill="#00add8"/>
+  </g>
+  <text x="290" y="136" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="80" font-weight="800" fill="#ffffff">wazero<tspan fill="#00add8">-fun</tspan></text>
+  <text x="292" y="190" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="26" fill="#9aa2c8">wasm in pure go · no cgo</text>
+</svg>
