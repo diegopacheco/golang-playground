@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="880" viewBox="0 0 1400 880">
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;display=swap'); text{font-family:'Caveat',cursive;fill:#1e2235}</style>
+    <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3b4060"/></marker>
+  </defs>
+  <rect width="1400" height="880" fill="#fdfcf7"/>
+  <text x="700" y="56" font-size="48" font-weight="700" text-anchor="middle">atomic-config-reload-fun architecture</text>
+
+  <g filter="url(#wobble)" stroke="#3b4060" stroke-width="2.5">
+    <rect x="40" y="110" width="360" height="180" rx="16" fill="#fff9c4"/>
+    <rect x="520" y="110" width="360" height="180" rx="16" fill="#fce4ec"/>
+    <rect x="1000" y="110" width="360" height="180" rx="16" fill="#e0f7fa"/>
+    <rect x="520" y="400" width="360" height="200" rx="16" fill="#e3f2fd"/>
+    <rect x="1000" y="400" width="360" height="200" rx="16" fill="#ede7f6"/>
+    <rect x="40" y="400" width="360" height="200" rx="16" fill="#fff3e0"/>
+    <rect x="40" y="700" width="1320" height="130" rx="16" fill="#e8f5e9"/>
+  </g>
+
+  <g stroke="#3b4060" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M400 200 L516 200"/>
+    <path d="M700 290 L700 396"/>
+    <path d="M1180 400 L1180 294"/>
+    <path d="M1000 280 L884 410"/>
+    <path d="M220 400 L220 294"/>
+    <path d="M400 500 L516 500"/>
+  </g>
+
+  <text x="220" y="155" font-size="30" font-weight="700" text-anchor="middle">.run/config.json</text>
+  <text x="220" y="193" font-size="22" text-anchor="middle">edited by hand or by a deploy</text>
+  <text x="220" y="225" font-size="22" text-anchor="middle">watcher reads mod time</text>
+  <text x="220" y="257" font-size="22" text-anchor="middle">not the clock</text>
+  <text x="700" y="155" font-size="30" font-weight="700" text-anchor="middle">internal/watcher</text>
+  <text x="700" y="193" font-size="22" text-anchor="middle">ticker every -poll (500ms)</text>
+  <text x="700" y="225" font-size="22" text-anchor="middle">stat, read, config.Parse</text>
+  <text x="700" y="257" font-size="22" text-anchor="middle">invalid: log WARN, keep old</text>
+  <text x="1180" y="155" font-size="30" font-weight="700" text-anchor="middle">internal/httpapi</text>
+  <text x="1180" y="193" font-size="22" text-anchor="middle">GET /config</text>
+  <text x="1180" y="225" font-size="22" text-anchor="middle">store.Load() per request</text>
+  <text x="1180" y="257" font-size="22" text-anchor="middle">no lock, no copy</text>
+  <text x="700" y="445" font-size="30" font-weight="700" text-anchor="middle">config.Store</text>
+  <text x="700" y="483" font-size="22" text-anchor="middle">atomic.Pointer[Config]</text>
+  <text x="700" y="515" font-size="22" text-anchor="middle">Store(new) swaps the pointer</text>
+  <text x="700" y="547" font-size="22" text-anchor="middle">old value is never mutated</text>
+  <text x="700" y="579" font-size="22" text-anchor="middle">readers see old or new, whole</text>
+  <text x="1180" y="445" font-size="30" font-weight="700" text-anchor="middle">clients</text>
+  <text x="1180" y="483" font-size="22" text-anchor="middle">http://localhost:8097/config</text>
+  <text x="1180" y="515" font-size="22" text-anchor="middle">X-Correlation-Id echoed</text>
+  <text x="1180" y="547" font-size="22" text-anchor="middle">JSON with version</text>
+  <text x="220" y="445" font-size="30" font-weight="700" text-anchor="middle">main.go</text>
+  <text x="220" y="483" font-size="22" text-anchor="middle">EnsureFile writes default v1</text>
+  <text x="220" y="515" font-size="22" text-anchor="middle">first Reload must succeed</text>
+  <text x="220" y="547" font-size="22" text-anchor="middle">signal ctx stops watcher</text>
+  <text x="220" y="579" font-size="22" text-anchor="middle">and http.Server</text>
+  <text x="458" y="186" font-size="20" text-anchor="middle">poll</text>
+  <text x="712" y="350" font-size="20" text-anchor="start">Store</text>
+  <text x="1192" y="350" font-size="20" text-anchor="start">GET /config</text>
+  <text x="958" y="372" font-size="20" text-anchor="middle">Load</text>
+  <text x="232" y="350" font-size="20" text-anchor="start">creates</text>
+  <text x="458" y="486" font-size="20" text-anchor="middle">go Run(ctx)</text>
+  <text x="700" y="745" font-size="30" font-weight="700" text-anchor="middle">internal/logx</text>
+  <text x="700" y="783" font-size="22" text-anchor="middle">slog JSON handler adds correlation_id · path · user_id · service; Middleware reads or creates X-Correlation-Id</text>
+</svg>
