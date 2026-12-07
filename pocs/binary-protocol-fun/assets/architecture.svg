@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860">
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;display=swap'); text{font-family:'Caveat',cursive;fill:#1e2235}</style>
+    <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3b4060"/></marker>
+  </defs>
+  <rect width="1400" height="860" fill="#fdfcf7"/>
+  <text x="700" y="56" font-size="48" font-weight="700" text-anchor="middle">binary-protocol-fun architecture</text>
+
+  <g filter="url(#wobble)" stroke="#3b4060" stroke-width="2.5">
+    <rect x="40" y="100" width="400" height="170" rx="16" fill="#fff9c4"/>
+    <rect x="500" y="100" width="400" height="170" rx="16" fill="#e3f2fd"/>
+    <rect x="960" y="100" width="400" height="170" rx="16" fill="#ede7f6"/>
+    <rect x="40" y="360" width="360" height="180" rx="16" fill="#fffde7"/>
+    <rect x="450" y="340" width="500" height="220" rx="16" fill="#fce4ec"/>
+    <rect x="1000" y="360" width="360" height="180" rx="16" fill="#e0f7fa"/>
+    <rect x="40" y="640" width="400" height="180" rx="16" fill="#e8f5e9"/>
+    <rect x="500" y="640" width="400" height="180" rx="16" fill="#f3e5f5"/>
+    <rect x="960" y="640" width="400" height="180" rx="16" fill="#fff3e0"/>
+  </g>
+
+  <g stroke="#3b4060" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M440 185 L496 185"/>
+    <path d="M900 185 L956 185"/>
+    <path d="M700 270 L700 336"/>
+    <path d="M450 450 L404 450"/>
+    <path d="M1100 540 L840 636"/>
+    <path d="M700 640 L700 564"/>
+    <path d="M500 730 L444 730"/>
+    <path d="M900 730 L956 730"/>
+  </g>
+
+  <text x="240" y="142" font-size="31" font-weight="700" text-anchor="middle">cmd/client</text>
+  <text x="240" y="180" font-size="23" text-anchor="middle">set KEY VALUE · get KEY · del KEY</text>
+  <text x="240" y="212" font-size="23" text-anchor="middle">-hex prints the frame</text>
+  <text x="240" y="244" font-size="23" text-anchor="middle">report to stdout</text>
+
+  <text x="700" y="142" font-size="31" font-weight="700" text-anchor="middle">internal/client</text>
+  <text x="700" y="180" font-size="23" text-anchor="middle">one net.Conn + mutex</text>
+  <text x="700" y="212" font-size="23" text-anchor="middle">ctx deadline on the conn</text>
+  <text x="700" y="244" font-size="23" text-anchor="middle">NOT_FOUND to ErrNotFound</text>
+
+  <text x="1160" y="142" font-size="31" font-weight="700" text-anchor="middle">internal/message</text>
+  <text x="1160" y="180" font-size="23" text-anchor="middle">Request{Op, Key, Value}</text>
+  <text x="1160" y="212" font-size="23" text-anchor="middle">SET: u16 key len + key + value</text>
+  <text x="1160" y="244" font-size="23" text-anchor="middle">Parse checks every length</text>
+
+  <text x="220" y="402" font-size="31" font-weight="700" text-anchor="middle">frame on the wire</text>
+  <text x="220" y="440" font-size="23" text-anchor="middle">b1 7e | 01 | 01 | 00 00 00 0f</text>
+  <text x="220" y="472" font-size="23" text-anchor="middle">magic · ver · type · len</text>
+  <text x="220" y="504" font-size="23" text-anchor="middle">payload: 00 08 greeting hello</text>
+
+  <text x="700" y="382" font-size="31" font-weight="700" text-anchor="middle">internal/codec</text>
+  <text x="700" y="420" font-size="23" text-anchor="middle">8 byte header, BigEndian</text>
+  <text x="700" y="452" font-size="23" text-anchor="middle">Encode / Decode on io.Writer / io.Reader</text>
+  <text x="700" y="484" font-size="23" text-anchor="middle">length checked before allocating</text>
+  <text x="700" y="516" font-size="23" text-anchor="middle">ErrBadMagic · ErrShortRead · ErrTooLarge</text>
+
+  <text x="1180" y="402" font-size="31" font-weight="700" text-anchor="middle">cmd/server :9096</text>
+  <text x="1180" y="440" font-size="23" text-anchor="middle">net.ListenConfig.Listen</text>
+  <text x="1180" y="472" font-size="23" text-anchor="middle">SIGTERM cancels ctx</text>
+  <text x="1180" y="504" font-size="23" text-anchor="middle">Serve(ctx, ln)</text>
+
+  <text x="240" y="682" font-size="31" font-weight="700" text-anchor="middle">internal/store</text>
+  <text x="240" y="720" font-size="23" text-anchor="middle">map[string][]byte + RWMutex</text>
+  <text x="240" y="752" font-size="23" text-anchor="middle">copies values in and out</text>
+  <text x="240" y="784" font-size="23" text-anchor="middle">Del says if the key existed</text>
+
+  <text x="700" y="682" font-size="31" font-weight="700" text-anchor="middle">internal/server</text>
+  <text x="700" y="720" font-size="23" text-anchor="middle">one goroutine per connection</text>
+  <text x="700" y="752" font-size="23" text-anchor="middle">AfterFunc(ctx) closes conns</text>
+  <text x="700" y="784" font-size="23" text-anchor="middle">bad header: ERROR then close</text>
+
+  <text x="1160" y="682" font-size="31" font-weight="700" text-anchor="middle">internal/logx</text>
+  <text x="1160" y="720" font-size="23" text-anchor="middle">slog JSON per connection</text>
+  <text x="1160" y="752" font-size="23" text-anchor="middle">correlation id per conn</text>
+  <text x="1160" y="784" font-size="23" text-anchor="middle">path = remote address</text>
+
+  <text x="468" y="172" font-size="21" text-anchor="middle">run</text>
+  <text x="928" y="172" font-size="21" text-anchor="middle">Frame</text>
+  <text x="720" y="310" font-size="21" text-anchor="start">Encode / Decode</text>
+  <text x="427" y="430" font-size="19" text-anchor="middle">bytes</text>
+  <text x="1000" y="610" font-size="21" text-anchor="start">Serve</text>
+  <text x="720" y="610" font-size="21" text-anchor="start">Decode / Encode</text>
+  <text x="472" y="718" font-size="21" text-anchor="middle">kv</text>
+  <text x="928" y="718" font-size="21" text-anchor="middle">log</text>
+</svg>

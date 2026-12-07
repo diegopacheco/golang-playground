@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
+  <rect width="900" height="260" rx="28" fill="#f0fdfa"/>
+  <g stroke="#285e61" stroke-width="4">
+    <rect x="40" y="100" width="56" height="60" rx="6" fill="#b2f5ea"/>
+    <rect x="96" y="100" width="28" height="60" rx="6" fill="#fefcbf"/>
+    <rect x="124" y="100" width="28" height="60" rx="6" fill="#fed7e2"/>
+    <rect x="152" y="100" width="56" height="60" rx="6" fill="#c3dafe"/>
+    <rect x="208" y="100" width="96" height="60" rx="6" fill="#ffffff"/>
+  </g>
+  <g font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="18" font-weight="700" fill="#234e52" text-anchor="middle">
+    <text x="68" y="137">b17e</text>
+    <text x="110" y="137">1</text>
+    <text x="138" y="137">T</text>
+    <text x="180" y="137">len</text>
+    <text x="256" y="137">payload</text>
+  </g>
+  <text x="340" y="140" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="70" font-weight="800" fill="#234e52">frames</text>
+  <text x="344" y="196" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="26" fill="#4a5568">magic, version, type, length</text>
+</svg>
