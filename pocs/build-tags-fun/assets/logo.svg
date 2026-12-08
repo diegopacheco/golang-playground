@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
+  <rect width="900" height="260" rx="28" fill="#fbf8ff"/>
+  <g fill="#c6f6d5" stroke="#2f855a" stroke-width="4">
+    <path d="M60 70 L190 70 L250 130 L190 190 L60 190 z"/>
+  </g>
+  <circle cx="92" cy="130" r="12" fill="#fdfcf7" stroke="#2f855a" stroke-width="4"/>
+  <text x="168" y="142" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="30" font-weight="800" fill="#22543d">pro</text>
+  <text x="330" y="140" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="66" font-weight="800" fill="#22543d">build-tags</text>
+  <text x="334" y="196" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="26" fill="#4a5568">one source, many binaries</text>
+</svg>

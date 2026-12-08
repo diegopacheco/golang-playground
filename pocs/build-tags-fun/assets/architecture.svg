@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;display=swap'); text{font-family:'Caveat',cursive;fill:#1e2235}</style>
+    <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3b4060"/></marker>
+  </defs>
+  <rect width="1400" height="820" fill="#fdfcf7"/>
+  <text x="700" y="56" font-size="48" font-weight="700" text-anchor="middle">build-tags-fun architecture</text>
+
+  <g filter="url(#wobble)" stroke="#3b4060" stroke-width="2.5">
+    <rect x="430" y="95" width="540" height="120" rx="16" fill="#fff9c4"/>
+    <rect x="60" y="300" width="580" height="220" rx="18" fill="#e3f2fd"/>
+    <rect x="760" y="300" width="580" height="220" rx="18" fill="#fce4ec"/>
+    <rect x="60" y="630" width="580" height="160" rx="18" fill="#fff3e0"/>
+    <rect x="760" y="630" width="580" height="160" rx="18" fill="#e8f5e9"/>
+  </g>
+
+  <g stroke="#3b4060" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M520 215 L360 296"/>
+    <path d="M880 215 L1040 296"/>
+    <path d="M350 520 L350 626"/>
+    <path d="M900 520 L560 626"/>
+    <path d="M760 710 L644 710"/>
+  </g>
+
+  <text x="700" y="140" font-size="32" font-weight="700" text-anchor="middle">go build / go test</text>
+  <text x="700" y="176" font-size="23" text-anchor="middle">GOOS picks one info_*.go file</text>
+  <text x="700" y="204" font-size="23" text-anchor="middle">-tags pro picks features_pro.go</text>
+
+  <text x="390" y="250" font-size="23" text-anchor="end">GOOS</text>
+  <text x="1010" y="250" font-size="23">-tags pro</text>
+
+  <text x="350" y="345" font-size="32" font-weight="700" text-anchor="middle">internal/platform</text>
+  <text x="350" y="385" font-size="23" text-anchor="middle">info_darwin.go: macOS, Library/Application Support</text>
+  <text x="350" y="417" font-size="23" text-anchor="middle">info_linux.go: Linux, .config</text>
+  <text x="350" y="449" font-size="23" text-anchor="middle">info_other.go: //go:build !darwin &amp;&amp; !linux</text>
+  <text x="350" y="489" font-size="23" text-anchor="middle">Name() · ConfigDir(home)</text>
+
+  <text x="1050" y="345" font-size="32" font-weight="700" text-anchor="middle">internal/edition</text>
+  <text x="1050" y="385" font-size="23" text-anchor="middle">edition.go: Plan{Name, Limit, Features}</text>
+  <text x="1050" y="417" font-size="23" text-anchor="middle">features_free.go: //go:build !pro, limit 3</text>
+  <text x="1050" y="449" font-size="23" text-anchor="middle">features_pro.go: //go:build pro, unlimited</text>
+  <text x="1050" y="489" font-size="23" text-anchor="middle">Current() Plan · Allowed(n) · Has(f)</text>
+
+  <text x="340" y="584" font-size="22" text-anchor="end">Name, ConfigDir</text>
+  <text x="760" y="584" font-size="22">Current()</text>
+
+  <text x="350" y="676" font-size="32" font-weight="700" text-anchor="middle">main.go</text>
+  <text x="350" y="714" font-size="23" text-anchor="middle">flag: -projects</text>
+  <text x="350" y="746" font-size="23" text-anchor="middle">platform, config dir, edition, features,</text>
+  <text x="350" y="772" font-size="23" text-anchor="middle">allowed projects to stdout</text>
+
+  <text x="1050" y="676" font-size="32" font-weight="700" text-anchor="middle">tests</text>
+  <text x="1050" y="714" font-size="23" text-anchor="middle">unit: go test and go test -tags pro</text>
+  <text x="1050" y="746" font-size="23" text-anchor="middle">integration: -tags integration builds both</text>
+  <text x="1050" y="772" font-size="23" text-anchor="middle">binaries and cross compiles 4 GOOS</text>
+  <text x="702" y="700" font-size="21" text-anchor="middle">runs</text>
+</svg>
