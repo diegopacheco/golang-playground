@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
+  <rect width="900" height="260" rx="28" fill="#fbf8ff"/>
+  <g stroke="#6b46c1" stroke-width="4">
+    <circle cx="150" cy="130" r="88" fill="#e9d8fd"/>
+    <circle cx="150" cy="130" r="56" fill="#fbf8ff"/>
+    <circle cx="150" cy="130" r="22" fill="#d6bcfa"/>
+  </g>
+  <path d="M232 60 L274 40 M238 96 L286 96" stroke="#b83280" stroke-width="5" stroke-linecap="round"/>
+  <text x="150" y="138" text-anchor="middle" font-family="Menlo,monospace" font-size="20" font-weight="800" fill="#44337a">ctx</text>
+  <text x="330" y="140" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="64" font-weight="800" fill="#44337a">ctx-adv</text>
+  <text x="334" y="196" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="26" fill="#4a5568">cause, after, without, once</text>
+</svg>

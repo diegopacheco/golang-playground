@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="880" viewBox="0 0 1500 880">
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;display=swap'); text{font-family:'Caveat',cursive;fill:#1e2235}</style>
+    <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3b4060"/></marker>
+  </defs>
+  <rect width="1500" height="880" fill="#fdfcf7"/>
+  <text x="750" y="56" font-size="48" font-weight="700" text-anchor="middle">context-advanced-fun architecture</text>
+
+  <g filter="url(#wobble)" stroke="#3b4060" stroke-width="2.5">
+    <rect x="500" y="95" width="500" height="150" rx="16" fill="#fff9c4"/>
+    <rect x="40" y="340" width="340" height="200" rx="16" fill="#fce4ec"/>
+    <rect x="400" y="340" width="340" height="200" rx="16" fill="#ede7f6"/>
+    <rect x="760" y="340" width="340" height="200" rx="16" fill="#e0f7fa"/>
+    <rect x="1120" y="340" width="340" height="200" rx="16" fill="#e3f2fd"/>
+    <rect x="450" y="680" width="600" height="150" rx="16" fill="#e8f5e9"/>
+  </g>
+
+  <g stroke="#3b4060" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M560 245 L230 336"/>
+    <path d="M680 245 L570 336"/>
+    <path d="M820 245 L930 336"/>
+    <path d="M940 245 L1270 336"/>
+    <path d="M560 680 L210 544"/>
+    <path d="M680 680 L570 544"/>
+    <path d="M820 680 L930 544"/>
+  </g>
+
+  <text x="750" y="140" font-size="32" font-weight="700" text-anchor="middle">main.go</text>
+  <text x="750" y="178" font-size="22" text-anchor="middle">5 scenarios · flag -only &lt;name&gt;</text>
+  <text x="750" y="208" font-size="22" text-anchor="middle">one report() prints each section</text>
+  <text x="210" y="385" font-size="28" font-weight="700" text-anchor="middle">internal/cause</text>
+  <text x="210" y="423" font-size="21" text-anchor="middle">FirstFailure: WithCancelCause</text>
+  <text x="210" y="455" font-size="21" text-anchor="middle">first error wins, siblings see it</text>
+  <text x="210" y="487" font-size="21" text-anchor="middle">WithBudget: WithTimeoutCause</text>
+  <text x="210" y="519" font-size="21" text-anchor="middle">Deadline + ErrUpstreamSlow</text>
+  <text x="570" y="385" font-size="28" font-weight="700" text-anchor="middle">internal/cleanup</text>
+  <text x="570" y="423" font-size="21" text-anchor="middle">Acquire: context.AfterFunc</text>
+  <text x="570" y="455" font-size="21" text-anchor="middle">cancel releases the conn</text>
+  <text x="570" y="487" font-size="21" text-anchor="middle">Close: stop() true, release</text>
+  <text x="570" y="519" font-size="21" text-anchor="middle">stop() false: already done</text>
+  <text x="930" y="385" font-size="28" font-weight="700" text-anchor="middle">internal/audit</text>
+  <text x="930" y="423" font-size="21" text-anchor="middle">work uses the request ctx</text>
+  <text x="930" y="455" font-size="21" text-anchor="middle">write: WithoutCancel(ctx)</text>
+  <text x="930" y="487" font-size="21" text-anchor="middle">keeps request id value</text>
+  <text x="930" y="519" font-size="21" text-anchor="middle">plus its own timeout</text>
+  <text x="1290" y="385" font-size="28" font-weight="700" text-anchor="middle">internal/lazyconf</text>
+  <text x="1290" y="423" font-size="21" text-anchor="middle">Config: sync.OnceValues</text>
+  <text x="1290" y="455" font-size="21" text-anchor="middle">read + parse only once</text>
+  <text x="1290" y="487" font-size="21" text-anchor="middle">error is cached too</text>
+  <text x="1290" y="519" font-size="21" text-anchor="middle">Summary: sync.OnceValue</text>
+  <text x="750" y="725" font-size="28" font-weight="700" text-anchor="middle">testing/synctest (tests only)</text>
+  <text x="750" y="763" font-size="22" text-anchor="middle">fake clock: exact 50ms and 2s budget checks</text>
+  <text x="750" y="795" font-size="22" text-anchor="middle">synctest.Wait until AfterFunc goroutines ran</text>
+  <text x="380" y="640" font-size="20" text-anchor="end">fake time</text>
+</svg>
