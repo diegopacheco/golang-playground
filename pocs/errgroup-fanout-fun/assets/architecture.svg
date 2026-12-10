@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="850" viewBox="0 0 1400 850">
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;display=swap'); text{font-family:'Caveat',cursive;fill:#1e2235}</style>
+    <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3b4060"/></marker>
+  </defs>
+  <rect width="1400" height="850" fill="#fdfcf7"/>
+  <text x="700" y="56" font-size="48" font-weight="700" text-anchor="middle">errgroup-fanout-fun architecture</text>
+
+  <g filter="url(#wobble)" stroke="#3b4060" stroke-width="2.5">
+    <rect x="450" y="95" width="500" height="140" rx="16" fill="#fff9c4"/>
+    <rect x="60" y="330" width="520" height="230" rx="16" fill="#e3f2fd"/>
+    <rect x="800" y="330" width="540" height="230" rx="16" fill="#ede7f6"/>
+    <rect x="800" y="640" width="540" height="170" rx="16" fill="#e8f5e9"/>
+    <rect x="60" y="640" width="520" height="170" rx="16" fill="#fff3e0"/>
+  </g>
+
+  <g stroke="#3b4060" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M560 235 L340 326"/>
+    <path d="M580 445 L796 445"/>
+    <path d="M1070 560 L1070 636"/>
+    <path d="M950 165 L1375 165 L1375 725 L1344 725"/>
+    <path d="M320 560 L320 636"/>
+  </g>
+
+  <text x="700" y="140" font-size="32" font-weight="700" text-anchor="middle">main.go</text>
+  <text x="700" y="180" font-size="23" text-anchor="middle">flags: -n · -limit · -fail · -slow</text>
+  <text x="700" y="212" font-size="23" text-anchor="middle">starts the server, runs the fan-out</text>
+  <text x="320" y="375" font-size="32" font-weight="700" text-anchor="middle">internal/fanout</text>
+  <text x="320" y="415" font-size="23" text-anchor="middle">errgroup.WithContext + SetLimit(limit)</text>
+  <text x="320" y="447" font-size="23" text-anchor="middle">results[i] per goroutine: input order</text>
+  <text x="320" y="479" font-size="23" text-anchor="middle">gauge: atomic max in flight</text>
+  <text x="320" y="511" font-size="23" text-anchor="middle">ctx done before send: skipped</text>
+  <text x="320" y="543" font-size="23" text-anchor="middle">ctx done after send: canceled</text>
+  <text x="1070" y="375" font-size="32" font-weight="700" text-anchor="middle">internal/httpc</text>
+  <text x="1070" y="415" font-size="23" text-anchor="middle">one Client: *http.Client + base URL</text>
+  <text x="1070" y="447" font-size="23" text-anchor="middle">http.Client.Timeout on every call</text>
+  <text x="1070" y="479" font-size="23" text-anchor="middle">Get(ctx, path) with the request ctx</text>
+  <text x="1070" y="511" font-size="23" text-anchor="middle">non 200: wrapped ErrStatus</text>
+  <text x="1070" y="685" font-size="32" font-weight="700" text-anchor="middle">internal/server</text>
+  <text x="1070" y="725" font-size="23" text-anchor="middle">GET /items/{id} on a random port</text>
+  <text x="1070" y="757" font-size="23" text-anchor="middle">1 in 3 items slow · fail id answers 500</text>
+  <text x="1070" y="789" font-size="23" text-anchor="middle">handler stops when the request ctx ends</text>
+  <text x="320" y="685" font-size="32" font-weight="700" text-anchor="middle">printReport (main.go)</text>
+  <text x="320" y="725" font-size="23" text-anchor="middle">table: path · status · took · body</text>
+  <text x="320" y="757" font-size="23" text-anchor="middle">max in flight · counts · first error</text>
+  <text x="320" y="789" font-size="23" text-anchor="middle">stdout only</text>
+  <text x="440" y="275" font-size="21" text-anchor="end">paths, limit</text>
+  <text x="688" y="430" font-size="21" text-anchor="middle">Get(ctx, path)</text>
+  <text x="1085" y="605" font-size="21" text-anchor="start">HTTP GET /items/{id}</text>
+  <text x="1160" y="150" font-size="21" text-anchor="middle">Start: net.Listen 127.0.0.1:0</text>
+  <text x="335" y="605" font-size="21" text-anchor="start">Report, first error</text>
+</svg>

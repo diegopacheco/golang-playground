@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
+  <rect width="900" height="260" rx="28" fill="#f5f9ff"/>
+  <g stroke="#2b6cb0" stroke-width="4" fill="none">
+    <path d="M96 130 L250 62"/>
+    <path d="M96 130 L250 108"/>
+    <path d="M96 130 L250 152"/>
+    <path d="M96 130 L250 198"/>
+  </g>
+  <rect x="40" y="108" width="56" height="44" rx="8" fill="#bee3f8" stroke="#2b6cb0" stroke-width="4"/>
+  <g fill="#c6f6d5" stroke="#2f855a" stroke-width="4">
+    <circle cx="270" cy="62" r="18"/>
+    <circle cx="270" cy="108" r="18"/>
+    <circle cx="270" cy="198" r="18"/>
+  </g>
+  <circle cx="270" cy="152" r="18" fill="#fed7d7" stroke="#c53030" stroke-width="4"/>
+  <path d="M259 141 L281 163 M281 141 L259 163" stroke="#c53030" stroke-width="4"/>
+  <text x="380" y="140" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="72" font-weight="800" fill="#1a4f8a">errgroup</text>
+  <text x="384" y="196" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="26" fill="#4a5568">fan out, fail fast, cap it</text>
+</svg>
