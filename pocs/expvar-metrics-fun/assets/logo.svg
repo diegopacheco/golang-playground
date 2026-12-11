@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
+  <rect width="900" height="260" rx="28" fill="#fbf8ff"/>
+  <g stroke="#2c7a7b" stroke-width="4" fill="#e6fffa">
+    <rect x="40" y="50" width="250" height="160" rx="14"/>
+  </g>
+  <text x="60" y="96" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="26" font-weight="700" fill="#234e52">{</text>
+  <text x="80" y="132" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="22" fill="#285e61">"requests": 42</text>
+  <text x="80" y="164" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="22" fill="#c53030">"errors": 3</text>
+  <text x="60" y="196" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="26" font-weight="700" fill="#234e52">}</text>
+  <text x="330" y="140" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="66" font-weight="800" fill="#234e52">expvar</text>
+  <text x="334" y="196" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="26" fill="#4a5568">metrics with zero dependencies</text>
+</svg>
