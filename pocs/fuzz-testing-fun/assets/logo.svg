@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
+  <rect width="900" height="260" rx="28" fill="#fbf8ff"/>
+  <g stroke="#6b46c1" stroke-width="4" fill="#e9d8fd">
+    <rect x="40" y="60" width="70" height="40" rx="8"/>
+    <rect x="40" y="110" width="70" height="40" rx="8"/>
+    <rect x="40" y="160" width="70" height="40" rx="8"/>
+  </g>
+  <g stroke="#6b46c1" stroke-width="4" fill="none">
+    <path d="M110 80 L200 125"/>
+    <path d="M110 130 L200 130"/>
+    <path d="M110 180 L200 135"/>
+  </g>
+  <rect x="200" y="100" width="70" height="60" rx="10" fill="#fed7e2" stroke="#b83280" stroke-width="5"/>
+  <path d="M215 115 L255 145 M255 115 L215 145" stroke="#b83280" stroke-width="5"/>
+
+  <text x="380" y="140" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="76" font-weight="800" fill="#44337a">fuzz</text>
+  <text x="384" y="196" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="26" fill="#4a5568">random inputs, real bugs</text>
+</svg>

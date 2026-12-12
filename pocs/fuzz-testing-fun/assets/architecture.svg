@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="720" viewBox="0 0 1400 720">
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;display=swap'); text{font-family:'Caveat',cursive;fill:#1e2235}</style>
+    <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3b4060"/></marker>
+  </defs>
+  <rect width="1400" height="720" fill="#fdfcf7"/>
+  <text x="700" y="56" font-size="48" font-weight="700" text-anchor="middle">fuzz-testing-fun architecture</text>
+  <g filter="url(#wobble)" stroke="#3b4060" stroke-width="2.5">
+    <rect x="40" y="110" width="380" height="190" rx="16" fill="#fff9c4"/>
+    <rect x="510" y="110" width="420" height="250" rx="16" fill="#e3f2fd"/>
+    <rect x="1010" y="110" width="350" height="190" rx="16" fill="#e0f7fa"/>
+    <rect x="40" y="460" width="380" height="200" rx="16" fill="#e8f5e9"/>
+    <rect x="510" y="460" width="420" height="200" rx="16" fill="#fce4ec"/>
+    <rect x="1010" y="460" width="350" height="200" rx="16" fill="#fff3e0"/>
+  </g>
+  <g stroke="#3b4060" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M420 205 L506 205"/>
+    <path d="M720 460 L720 364"/>
+    <path d="M380 460 L560 364"/>
+    <path d="M1110 300 L900 456"/>
+    <path d="M1250 300 L1250 456"/>
+    <path d="M1010 590 L934 590"/>
+  </g>
+  <text x="230" y="154" font-size="30" font-weight="700" text-anchor="middle">main.go</text>
+  <text x="230" y="192" font-size="23" text-anchor="middle">args: one or more inputs</text>
+  <text x="230" y="222" font-size="23" text-anchor="middle">prints pairs and canonical form</text>
+  <text x="230" y="252" font-size="23" text-anchor="middle">exit 1 on any parse error</text>
+  <text x="720" y="154" font-size="30" font-weight="700" text-anchor="middle">internal/query</text>
+  <text x="720" y="192" font-size="23" text-anchor="middle">Parse: split on &amp;, cut on first =</text>
+  <text x="720" y="222" font-size="23" text-anchor="middle">Format: escape % &amp; = as %XX</text>
+  <text x="720" y="252" font-size="23" text-anchor="middle">unescape checks i+2 &lt; len(s)</text>
+  <text x="720" y="282" font-size="23" text-anchor="middle">ErrEmptyKey · ErrBadEscape</text>
+  <text x="1185" y="154" font-size="30" font-weight="700" text-anchor="middle">go test -fuzz</text>
+  <text x="1185" y="192" font-size="23" text-anchor="middle">coverage guided engine</text>
+  <text x="1185" y="222" font-size="23" text-anchor="middle">mutates the seeds</text>
+  <text x="1185" y="252" font-size="23" text-anchor="middle">about 1M inputs per second</text>
+  <text x="230" y="504" font-size="30" font-weight="700" text-anchor="middle">query_test.go</text>
+  <text x="230" y="542" font-size="23" text-anchor="middle">table tests for Parse</text>
+  <text x="230" y="572" font-size="23" text-anchor="middle">typed errors via errors.Is</text>
+  <text x="230" y="602" font-size="23" text-anchor="middle">Format escapes 3 bytes only</text>
+  <text x="720" y="504" font-size="30" font-weight="700" text-anchor="middle">FuzzParse</text>
+  <text x="720" y="542" font-size="23" text-anchor="middle">f.Add seeds</text>
+  <text x="720" y="572" font-size="23" text-anchor="middle">Parse, Format, Parse again</text>
+  <text x="720" y="602" font-size="23" text-anchor="middle">pairs equal and Format stable</text>
+  <text x="720" y="632" font-size="23" text-anchor="middle">typed error or no error, never panic</text>
+  <text x="1185" y="504" font-size="26" font-weight="700" text-anchor="middle">testdata/fuzz/FuzzParse</text>
+  <text x="1185" y="542" font-size="23" text-anchor="middle">ed853cd85118209a</text>
+  <text x="1185" y="572" font-size="23" text-anchor="middle">string("0%")</text>
+  <text x="1185" y="602" font-size="23" text-anchor="middle">replayed by every go test</text>
+  <text x="1238" y="385" font-size="22" text-anchor="end">writes the crasher</text>
+  <text x="972" y="578" font-size="22" text-anchor="middle">replay</text>
+</svg>
