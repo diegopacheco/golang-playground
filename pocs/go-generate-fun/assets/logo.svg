@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
+  <rect width="900" height="260" rx="28" fill="#fbf8ff"/>
+  <g stroke="#2b6cb0" stroke-width="4">
+    <rect x="40" y="60" width="110" height="140" rx="10" fill="#bee3f8"/>
+    <rect x="190" y="60" width="110" height="140" rx="10" fill="#c6f6d5" stroke="#2f855a"/>
+  </g>
+  <g stroke="#2b6cb0" stroke-width="5" stroke-linecap="round">
+    <path d="M62 96 L128 96"/><path d="M62 124 L110 124"/><path d="M62 152 L120 152"/>
+  </g>
+  <g stroke="#2f855a" stroke-width="5" stroke-linecap="round">
+    <path d="M212 90 L278 90"/><path d="M212 112 L262 112"/><path d="M212 134 L278 134"/><path d="M212 156 L250 156"/><path d="M212 178 L270 178"/>
+  </g>
+  <path d="M154 130 L184 130" stroke="#4a5568" stroke-width="4"/>
+  <path d="M176 120 L188 130 L176 140 z" fill="#4a5568"/>
+  <text x="330" y="140" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="66" font-weight="800" fill="#2a4365">go:generate</text>
+  <text x="334" y="196" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="26" fill="#4a5568">write code that writes code</text>
+</svg>
