@@ -1,0 +1,11 @@
+{
+  "title": "One line",
+  "rows": [
+    {
+      "region": "Central",
+      "product": "Sensor",
+      "units": 1,
+      "price_cents": 5
+    }
+  ]
+}

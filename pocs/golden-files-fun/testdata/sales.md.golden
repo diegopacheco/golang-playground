@@ -1,0 +1,11 @@
+# Q3 sales by region
+
+| Region | Product | Units | Unit price | Revenue |
+|---|---|--:|--:|--:|
+| West | Gizmo Pro | 12 | $249.00 | $2988.00 |
+| North | Widget | 120 | $19.99 | $2398.80 |
+| South | Gadget | 45 | $49.50 | $2227.50 |
+| East | Widget | 80 | $19.99 | $1599.20 |
+| North | Gadget | 30 | $49.50 | $1485.00 |
+| East | Cable \| 2m | 300 | $3.99 | $1197.00 |
+| **Total** | | 587 | | $11895.50 |

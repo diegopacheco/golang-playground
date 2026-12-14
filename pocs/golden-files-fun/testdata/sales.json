@@ -1,0 +1,41 @@
+{
+  "title": "Q3 sales by region",
+  "rows": [
+    {
+      "region": "North",
+      "product": "Widget",
+      "units": 120,
+      "price_cents": 1999
+    },
+    {
+      "region": "South",
+      "product": "Gadget",
+      "units": 45,
+      "price_cents": 4950
+    },
+    {
+      "region": "East",
+      "product": "Widget",
+      "units": 80,
+      "price_cents": 1999
+    },
+    {
+      "region": "West",
+      "product": "Gizmo Pro",
+      "units": 12,
+      "price_cents": 24900
+    },
+    {
+      "region": "North",
+      "product": "Gadget",
+      "units": 30,
+      "price_cents": 4950
+    },
+    {
+      "region": "East",
+      "product": "Cable | 2m",
+      "units": 300,
+      "price_cents": 399
+    }
+  ]
+}

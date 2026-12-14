@@ -1,0 +1,6 @@
+# One line
+
+| Region | Product | Units | Unit price | Revenue |
+|---|---|--:|--:|--:|
+| Central | Sensor | 1 | $0.05 | $0.05 |
+| **Total** | | 1 | | $0.05 |

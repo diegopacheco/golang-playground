@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
+  <rect width="900" height="260" rx="28" fill="#fbf8ff"/>
+  <g stroke="#6b46c1" stroke-width="4" fill="#e9d8fd">
+    <rect x="40" y="50" width="110" height="150" rx="10"/>
+  </g>
+  <g stroke="#6b46c1" stroke-width="4">
+    <path d="M60 85 L130 85 M60 115 L130 115 M60 145 L110 145"/>
+  </g>
+  <g stroke="#b7791f" stroke-width="4" fill="#fefcbf">
+    <rect x="180" y="60" width="110" height="150" rx="10"/>
+  </g>
+  <g stroke="#b7791f" stroke-width="4">
+    <path d="M200 95 L270 95 M200 125 L270 125 M200 155 L250 155"/>
+  </g>
+  <text x="165" y="140" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="34" font-weight="800" fill="#702459">=</text>
+
+  <text x="380" y="140" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="76" font-weight="800" fill="#44337a">golden</text>
+  <text x="384" y="196" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="26" fill="#4a5568">output pinned to a file</text>
+</svg>
