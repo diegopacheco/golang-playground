@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860">
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;display=swap'); text{font-family:'Caveat',cursive;fill:#1e2235}</style>
+    <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3b4060"/></marker>
+  </defs>
+  <rect width="1400" height="860" fill="#fdfcf7"/>
+  <text x="700" y="56" font-size="48" font-weight="700" text-anchor="middle">goroutine-leak-fun architecture</text>
+  <g filter="url(#wobble)" stroke="#3b4060" stroke-width="2.5">
+    <rect x="450" y="90" width="500" height="120" rx="16" fill="#fff9c4"/>
+    <rect x="40" y="270" width="400" height="150" rx="16" fill="#fce4ec"/>
+    <rect x="40" y="460" width="400" height="150" rx="16" fill="#e8f5e9"/>
+    <rect x="500" y="270" width="400" height="150" rx="16" fill="#fce4ec"/>
+    <rect x="500" y="460" width="400" height="150" rx="16" fill="#e8f5e9"/>
+    <rect x="960" y="270" width="400" height="150" rx="16" fill="#fce4ec"/>
+    <rect x="960" y="460" width="400" height="150" rx="16" fill="#e8f5e9"/>
+    <rect x="40" y="680" width="620" height="150" rx="16" fill="#e3f2fd"/>
+    <rect x="740" y="680" width="620" height="150" rx="16" fill="#ede7f6"/>
+  </g>
+  <g stroke="#3b4060" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M560 210 L260 266"/>
+    <path d="M700 210 L700 266"/>
+    <path d="M840 210 L1140 266"/>
+    <path d="M240 420 L240 456"/>
+    <path d="M700 420 L700 456"/>
+    <path d="M1160 420 L1160 456"/>
+    <path d="M240 610 L300 676"/>
+    <path d="M700 610 L600 676"/>
+    <path d="M760 610 L860 676"/>
+    <path d="M1160 610 L1100 676"/>
+  </g>
+  <text x="700" y="138" font-size="32" font-weight="700" text-anchor="middle">main.go</text>
+  <text x="700" y="176" font-size="23" text-anchor="middle">runs each scenario leaky, then fixed, prints the table</text>
+  <text x="240" y="314" font-size="30" font-weight="700" text-anchor="middle">FirstLeaky</text>
+  <text x="240" y="352" font-size="23" text-anchor="middle">unbuffered chan, first reply wins</text>
+  <text x="240" y="382" font-size="23" text-anchor="middle">the other N-1 senders block</text>
+  <text x="240" y="504" font-size="30" font-weight="700" text-anchor="middle">FirstFixed</text>
+  <text x="240" y="542" font-size="23" text-anchor="middle">chan buffered to len(backends)</text>
+  <text x="240" y="572" font-size="23" text-anchor="middle">every sender can finish</text>
+  <text x="700" y="314" font-size="30" font-weight="700" text-anchor="middle">PollLeaky</text>
+  <text x="700" y="352" font-size="23" text-anchor="middle">for range ticker.C, no ctx</text>
+  <text x="700" y="382" font-size="23" text-anchor="middle">ticker and goroutine never end</text>
+  <text x="700" y="504" font-size="30" font-weight="700" text-anchor="middle">PollFixed</text>
+  <text x="700" y="542" font-size="23" text-anchor="middle">select on ctx.Done() or a tick</text>
+  <text x="700" y="572" font-size="23" text-anchor="middle">defer ticker.Stop()</text>
+  <text x="1160" y="314" font-size="30" font-weight="700" text-anchor="middle">LeakyWorker</text>
+  <text x="1160" y="352" font-size="23" text-anchor="middle">for j := range jobs</text>
+  <text x="1160" y="382" font-size="23" text-anchor="middle">nobody ever closes jobs</text>
+  <text x="1160" y="504" font-size="30" font-weight="700" text-anchor="middle">Worker</text>
+  <text x="1160" y="542" font-size="23" text-anchor="middle">Stop closes jobs</text>
+  <text x="1160" y="572" font-size="23" text-anchor="middle">then waits on done</text>
+  <text x="258" y="445" font-size="22" text-anchor="start">fix</text>
+  <text x="718" y="445" font-size="22" text-anchor="start">fix</text>
+  <text x="1178" y="445" font-size="22" text-anchor="start">fix</text>
+  <text x="350" y="724" font-size="30" font-weight="700" text-anchor="middle">internal/gcount</text>
+  <text x="350" y="762" font-size="23" text-anchor="middle">runtime.NumGoroutine before and after</text>
+  <text x="350" y="792" font-size="23" text-anchor="middle">waits up to 200ms to settle, then Leaked()</text>
+  <text x="1050" y="724" font-size="30" font-weight="700" text-anchor="middle">internal/leak tests</text>
+  <text x="1050" y="762" font-size="23" text-anchor="middle">goleak.VerifyNone on every fixed version</text>
+  <text x="1050" y="792" font-size="23" text-anchor="middle">gcount proves every leaky version leaks</text>
+</svg>

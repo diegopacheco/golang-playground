@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
+  <rect width="900" height="260" rx="28" fill="#fbf8ff"/>
+  <g stroke="#6b46c1" stroke-width="4" fill="#e9d8fd">
+    <circle cx="80" cy="90" r="26"/>
+    <circle cx="160" cy="90" r="26"/>
+    <circle cx="240" cy="90" r="26"/>
+  </g>
+  <g stroke="#b83280" stroke-width="4" fill="#fed7e2">
+    <path d="M160 140 C150 165 140 180 160 205 C180 180 170 165 160 140 Z"/>
+    <path d="M240 150 C232 170 226 182 240 200 C254 182 248 170 240 150 Z"/>
+    <path d="M80 160 C74 175 70 184 80 196 C90 184 86 175 80 160 Z"/>
+  </g>
+
+  <text x="380" y="140" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="76" font-weight="800" fill="#44337a">leaks</text>
+  <text x="384" y="196" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="26" fill="#4a5568">every goroutine needs an exit</text>
+</svg>
