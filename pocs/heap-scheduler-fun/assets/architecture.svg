@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="880" viewBox="0 0 1400 880">
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;display=swap'); text{font-family:'Caveat',cursive;fill:#1e2235}</style>
+    <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3b4060"/></marker>
+  </defs>
+  <rect width="1400" height="880" fill="#fdfcf7"/>
+  <text x="700" y="56" font-size="48" font-weight="700" text-anchor="middle">heap-scheduler-fun architecture</text>
+
+  <g filter="url(#wobble)" stroke="#3b4060" stroke-width="2.5">
+    <rect x="400" y="95" width="600" height="130" rx="16" fill="#fff9c4"/>
+    <rect x="40" y="300" width="860" height="280" rx="16" fill="#e3f2fd"/>
+    <rect x="80" y="370" width="380" height="180" rx="16" fill="#fce4ec"/>
+    <rect x="500" y="370" width="370" height="180" rx="16" fill="#ede7f6"/>
+    <rect x="1000" y="330" width="360" height="200" rx="16" fill="#e0f7fa"/>
+    <rect x="80" y="680" width="560" height="150" rx="16" fill="#fff3e0"/>
+    <rect x="760" y="680" width="600" height="150" rx="16" fill="#e8f5e9"/>
+  </g>
+
+  <g stroke="#3b4060" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M560 225 L400 296"/>
+    <path d="M1000 160 L1150 326"/>
+    <path d="M1000 430 L904 430"/>
+    <path d="M460 460 L496 460"/>
+    <path d="M685 580 L1000 676"/>
+    <path d="M360 584 L360 676"/>
+  </g>
+
+  <text x="700" y="142" font-size="32" font-weight="700" text-anchor="middle">main.go</text>
+  <text x="700" y="180" font-size="23" text-anchor="middle">plan: 6 jobs, one inserted later with an earlier runAt</text>
+  <text x="700" y="210" font-size="23" text-anchor="middle">flags: -unit · -window · tabwriter report to stdout</text>
+  <text x="500" y="276" font-size="23" text-anchor="start">Schedule(job)</text>
+  <text x="1150" y="240" font-size="23" text-anchor="middle">Now()</text>
+  <text x="70" y="345" font-size="32" font-weight="700" text-anchor="start">internal/scheduler</text>
+  <text x="270" y="410" font-size="28" font-weight="700" text-anchor="middle">loop goroutine</text>
+  <text x="270" y="448" font-size="22" text-anchor="middle">select: ctx.Done · add chan · timer.C</text>
+  <text x="270" y="480" font-size="22" text-anchor="middle">Reset timer when the head changes</text>
+  <text x="270" y="512" font-size="22" text-anchor="middle">runDue pops every job with runAt &lt;= now</text>
+  <text x="685" y="410" font-size="28" font-weight="700" text-anchor="middle">internal/jobqueue</text>
+  <text x="685" y="448" font-size="22" text-anchor="middle">container/heap min-heap</text>
+  <text x="685" y="480" font-size="22" text-anchor="middle">Less: runAt, then priority</text>
+  <text x="685" y="512" font-size="22" text-anchor="middle">then insert seq (fair ties)</text>
+  <text x="1180" y="375" font-size="28" font-weight="700" text-anchor="middle">Clock</text>
+  <text x="1180" y="413" font-size="22" text-anchor="middle">SystemClock in prod</text>
+  <text x="1180" y="445" font-size="22" text-anchor="middle">synctest fake time in tests</text>
+  <text x="1180" y="477" font-size="22" text-anchor="middle">decides what is due</text>
+  <text x="952" y="415" font-size="21" text-anchor="middle">Now</text>
+  <text x="478" y="448" font-size="20" text-anchor="middle">heap</text>
+  <text x="360" y="720" font-size="30" font-weight="700" text-anchor="middle">Runner callback</text>
+  <text x="360" y="758" font-size="22" text-anchor="middle">func(job, at) per due job</text>
+  <text x="360" y="790" font-size="22" text-anchor="middle">main records job name + ran time</text>
+  <text x="1060" y="720" font-size="30" font-weight="700" text-anchor="middle">Stop / ctx cancel</text>
+  <text x="1060" y="758" font-size="22" text-anchor="middle">cancel ctx, wait for done chan</text>
+  <text x="1060" y="790" font-size="22" text-anchor="middle">returns pending count · Schedule then ErrStopped</text>
+  <text x="345" y="640" font-size="22" text-anchor="end">run(job, now)</text>
+</svg>
