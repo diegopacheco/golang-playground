@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
+  <rect width="900" height="260" rx="28" fill="#f6fff9"/>
+  <g stroke="#2f855a" stroke-width="4" fill="none">
+    <path d="M40 130 C 90 70, 130 190, 180 130 S 270 70, 300 130"/>
+    <path d="M40 160 C 90 100, 130 220, 180 160 S 270 100, 300 160" stroke="#38a169" opacity="0.6"/>
+  </g>
+  <g stroke="#276749" stroke-width="4">
+    <rect x="60" y="56" width="70" height="40" rx="8" fill="#c6f6d5"/>
+    <rect x="200" y="190" width="70" height="40" rx="8" fill="#fefcbf"/>
+  </g>
+  <text x="95" y="83" text-anchor="middle" font-family="Menlo,monospace" font-size="18" font-weight="800" fill="#22543d">csv</text>
+  <text x="235" y="217" text-anchor="middle" font-family="Menlo,monospace" font-size="18" font-weight="800" fill="#744210">gz</text>
+  <text x="330" y="140" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="64" font-weight="800" fill="#22543d">io-stream</text>
+  <text x="334" y="196" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="26" fill="#4a5568">one pass, flat memory</text>
+</svg>

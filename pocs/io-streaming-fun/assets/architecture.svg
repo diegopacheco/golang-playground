@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;display=swap'); text{font-family:'Caveat',cursive;fill:#1e2235}</style>
+    <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3b4060"/></marker>
+  </defs>
+  <rect width="1400" height="900" fill="#fdfcf7"/>
+  <text x="700" y="56" font-size="48" font-weight="700" text-anchor="middle">io-streaming-fun architecture</text>
+
+  <g filter="url(#wobble)" stroke="#3b4060" stroke-width="2.5">
+    <rect x="40" y="100" width="380" height="170" rx="16" fill="#fff9c4"/>
+    <rect x="510" y="100" width="380" height="170" rx="16" fill="#fce4ec"/>
+    <rect x="980" y="100" width="380" height="170" rx="16" fill="#ede7f6"/>
+    <rect x="980" y="370" width="380" height="200" rx="16" fill="#e3f2fd"/>
+    <rect x="510" y="370" width="380" height="200" rx="16" fill="#e8f5e9"/>
+    <rect x="40" y="370" width="380" height="200" rx="16" fill="#e0f7fa"/>
+    <rect x="40" y="680" width="600" height="170" rx="16" fill="#fff3e0"/>
+    <rect x="760" y="680" width="600" height="170" rx="16" fill="#f3e5f5"/>
+  </g>
+
+  <g stroke="#3b4060" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M420 185 L506 185"/>
+    <path d="M890 185 L976 185"/>
+    <path d="M1170 270 L1170 366"/>
+    <path d="M980 470 L894 470"/>
+    <path d="M510 470 L424 470"/>
+    <path d="M230 570 L300 676"/>
+    <path d="M640 765 L756 765"/>
+  </g>
+
+  <text x="230" y="145" font-size="30" font-weight="700" text-anchor="middle">internal/csvgen</text>
+  <text x="230" y="183" font-size="22" text-anchor="middle">producer goroutine</text>
+  <text x="230" y="213" font-size="22" text-anchor="middle">encoding/csv rows, seeded PCG</text>
+  <text x="230" y="243" font-size="22" text-anchor="middle">writes into io.PipeWriter</text>
+  <text x="700" y="145" font-size="30" font-weight="700" text-anchor="middle">io.Pipe</text>
+  <text x="700" y="183" font-size="22" text-anchor="middle">pipeline.Produce</text>
+  <text x="700" y="213" font-size="22" text-anchor="middle">no buffer: writer waits for reader</text>
+  <text x="700" y="243" font-size="22" text-anchor="middle">CloseWithError(err) or EOF</text>
+  <text x="1170" y="145" font-size="30" font-weight="700" text-anchor="middle">internal/rowxform</text>
+  <text x="1170" y="183" font-size="22" text-anchor="middle">csv.Reader ReuseRecord</text>
+  <text x="1170" y="213" font-size="22" text-anchor="middle">country upper, cents to usd</text>
+  <text x="1170" y="243" font-size="22" text-anchor="middle">csv.Writer to dst</text>
+  <text x="1170" y="415" font-size="30" font-weight="700" text-anchor="middle">io.MultiWriter</text>
+  <text x="1170" y="453" font-size="22" text-anchor="middle">gzip.Writer to .run file</text>
+  <text x="1170" y="485" font-size="22" text-anchor="middle">sha256 hasher</text>
+  <text x="1170" y="517" font-size="22" text-anchor="middle">Counter (plain bytes)</text>
+  <text x="700" y="415" font-size="30" font-weight="700" text-anchor="middle">.run/orders.csv.gz</text>
+  <text x="700" y="453" font-size="22" text-anchor="middle">gzip on disk</text>
+  <text x="700" y="485" font-size="22" text-anchor="middle">about 31% of the csv</text>
+  <text x="700" y="517" font-size="22" text-anchor="middle">written once, read once</text>
+  <text x="230" y="415" font-size="30" font-weight="700" text-anchor="middle">pipeline.Verify</text>
+  <text x="230" y="453" font-size="22" text-anchor="middle">gzip.Reader</text>
+  <text x="230" y="485" font-size="22" text-anchor="middle">io.TeeReader into sha256</text>
+  <text x="230" y="517" font-size="22" text-anchor="middle">csv.Reader counts rows</text>
+  <text x="340" y="730" font-size="30" font-weight="700" text-anchor="middle">main.go</text>
+  <text x="340" y="768" font-size="22" text-anchor="middle">flags: -rows · -seed · -out</text>
+  <text x="340" y="800" font-size="22" text-anchor="middle">compares hashes, tabwriter report</text>
+  <text x="1060" y="730" font-size="30" font-weight="700" text-anchor="middle">internal/memwatch</text>
+  <text x="1060" y="768" font-size="22" text-anchor="middle">ticker reads runtime.MemStats</text>
+  <text x="1060" y="800" font-size="22" text-anchor="middle">peak HeapAlloc stays flat</text>
+  <text x="463" y="170" font-size="20" text-anchor="middle">bytes</text>
+  <text x="933" y="170" font-size="20" text-anchor="middle">bytes</text>
+  <text x="1180" y="330" font-size="20" text-anchor="start">rows</text>
+  <text x="937" y="455" font-size="20" text-anchor="middle">gzip</text>
+  <text x="467" y="455" font-size="20" text-anchor="middle">read</text>
+  <text x="698" y="752" font-size="20" text-anchor="middle">Start · stop</text>
+</svg>
