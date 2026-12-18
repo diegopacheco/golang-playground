@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
+  <rect width="900" height="260" rx="28" fill="#f3fbf6"/>
+  <g fill="#c6f6d5" stroke="#276749" stroke-width="5">
+    <rect x="40" y="96" width="110" height="88" rx="14"/>
+    <rect x="230" y="96" width="110" height="88" rx="14"/>
+  </g>
+  <g stroke="#276749" stroke-width="6" fill="none">
+    <path d="M62 96 V72 a33 33 0 0 1 66 0 V96"/>
+    <path d="M252 96 V72 a33 33 0 0 1 66 0 V96"/>
+    <path d="M160 128 L220 128"/>
+    <path d="M220 152 L160 152"/>
+  </g>
+  <text x="95" y="152" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="26" font-weight="800" fill="#22543d">C</text>
+  <text x="285" y="152" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="26" font-weight="800" fill="#22543d">S</text>
+  <text x="390" y="140" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="76" font-weight="800" fill="#22543d">mtls</text>
+  <text x="394" y="196" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="26" fill="#4a5568">both sides show a certificate</text>
+</svg>
