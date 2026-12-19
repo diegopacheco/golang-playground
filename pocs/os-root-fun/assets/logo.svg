@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
+  <rect width="900" height="260" rx="28" fill="#fffaf0"/>
+  <path d="M40 80 h60 l16 18 h104 v112 h-180 z" fill="#feebc8" stroke="#c05621" stroke-width="5" stroke-linejoin="round"/>
+  <g stroke="#c05621" stroke-width="6" fill="none" stroke-linecap="round">
+    <path d="M98 150 L150 150"/>
+    <path d="M132 132 L150 150 L132 168"/>
+  </g>
+  <g stroke="#c53030" stroke-width="7" stroke-linecap="round">
+    <path d="M250 110 L310 170"/>
+    <path d="M310 110 L250 170"/>
+  </g>
+  <text x="360" y="140" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="76" font-weight="800" fill="#7b341e">os.Root</text>
+  <text x="364" y="196" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="26" fill="#4a5568">../ stays inside the folder</text>
+</svg>
