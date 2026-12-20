@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="780" viewBox="0 0 1400 780">
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;display=swap'); text{font-family:'Caveat',cursive;fill:#1e2235}</style>
+    <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3b4060"/></marker>
+  </defs>
+  <rect width="1400" height="780" fill="#fdfcf7"/>
+  <text x="700" y="56" font-size="48" font-weight="700" text-anchor="middle">pipeline-patterns-fun architecture</text>
+  <g filter="url(#wobble)" stroke="#3b4060" stroke-width="2.5">
+    <rect x="40" y="240" width="230" height="170" rx="16" fill="#fff9c4"/>
+    <rect x="40" y="450" width="230" height="150" rx="16" fill="#e0f7fa"/>
+    <rect x="320" y="240" width="260" height="170" rx="16" fill="#e3f2fd"/>
+    <rect x="640" y="120" width="220" height="120" rx="16" fill="#fce4ec"/>
+    <rect x="640" y="280" width="220" height="120" rx="16" fill="#fce4ec"/>
+    <rect x="640" y="440" width="220" height="120" rx="16" fill="#fce4ec"/>
+    <rect x="920" y="240" width="220" height="170" rx="16" fill="#ede7f6"/>
+    <rect x="1180" y="240" width="190" height="170" rx="16" fill="#e8f5e9"/>
+    <rect x="40" y="640" width="1330" height="100" rx="16" fill="#fff3e0"/>
+  </g>
+  <g stroke="#3b4060" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M270 325 L316 325"/>
+    <path d="M580 310 L636 185"/>
+    <path d="M580 325 L636 340"/>
+    <path d="M580 340 L636 495"/>
+    <path d="M860 180 L916 300"/>
+    <path d="M860 340 L916 325"/>
+    <path d="M860 500 L916 350"/>
+    <path d="M1140 325 L1176 325"/>
+    <path d="M450 636 L450 414"/>
+    <path d="M750 636 L750 564"/>
+    <path d="M1030 636 L1030 414"/>
+    <path d="M1275 636 L1275 414"/>
+    <path d="M155 450 L155 414"/>
+  </g>
+  <text x="155" y="284" font-size="30" font-weight="700" text-anchor="middle">main.go</text>
+  <text x="155" y="322" font-size="23" text-anchor="middle">flags: -workers</text>
+  <text x="155" y="352" font-size="23" text-anchor="middle">-iter · -timeout</text>
+  <text x="155" y="382" font-size="23" text-anchor="middle">report to stdout</text>
+  <text x="155" y="494" font-size="30" font-weight="700" text-anchor="middle">internal/words</text>
+  <text x="155" y="532" font-size="23" text-anchor="middle">Split: iter.Seq</text>
+  <text x="155" y="562" font-size="23" text-anchor="middle">Score: a=1 .. z=26</text>
+  <text x="450" y="284" font-size="30" font-weight="700" text-anchor="middle">generator</text>
+  <text x="450" y="322" font-size="23" text-anchor="middle">Generate: []string</text>
+  <text x="450" y="352" font-size="23" text-anchor="middle">FromSeq: iter.Seq</text>
+  <text x="450" y="382" font-size="23" text-anchor="middle">unbuffered chan string</text>
+  <text x="750" y="164" font-size="28" font-weight="700" text-anchor="middle">Square worker 1</text>
+  <text x="750" y="204" font-size="23" text-anchor="middle">score(word) squared</text>
+  <text x="750" y="324" font-size="28" font-weight="700" text-anchor="middle">Square worker 2</text>
+  <text x="750" y="364" font-size="23" text-anchor="middle">score(word) squared</text>
+  <text x="750" y="484" font-size="28" font-weight="700" text-anchor="middle">Square worker N</text>
+  <text x="750" y="524" font-size="23" text-anchor="middle">score(word) squared</text>
+  <text x="1030" y="284" font-size="30" font-weight="700" text-anchor="middle">Merge</text>
+  <text x="1030" y="322" font-size="23" text-anchor="middle">fan in</text>
+  <text x="1030" y="352" font-size="23" text-anchor="middle">one forwarder per</text>
+  <text x="1030" y="382" font-size="23" text-anchor="middle">input, wg closes out</text>
+  <text x="1275" y="284" font-size="30" font-weight="700" text-anchor="middle">Sink</text>
+  <text x="1275" y="322" font-size="23" text-anchor="middle">Summary</text>
+  <text x="1275" y="352" font-size="23" text-anchor="middle">counts + total</text>
+  <text x="1275" y="382" font-size="23" text-anchor="middle">Top(n)</text>
+  <text x="705" y="690" font-size="26" font-weight="700" text-anchor="middle">context.Context: every stage selects on ctx.Done() for each send and receive</text>
+  <text x="705" y="724" font-size="23" text-anchor="middle">cancel or -timeout stops all stages, channels close, runtime.NumGoroutine goes back to the baseline</text>
+  <text x="600" y="108" font-size="23" text-anchor="middle">fan out: N workers read one channel</text>
+</svg>

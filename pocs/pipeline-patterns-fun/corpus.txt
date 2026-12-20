@@ -1,0 +1,6 @@
+A pipeline is a series of stages connected by channels. Each stage is a group of goroutines running the same function.
+The first stage, the generator, turns a list of words into a channel of words. The square stage reads a word, scores it and squares the score.
+Fan out means many workers read from the same channel until it is closed. Fan in means one function merges many channels into one channel.
+The sink reads the merged channel and counts the words. Every stage takes a context, and every stage stops when the context is done.
+When the sink stops early, the context is canceled, the workers stop sending, the generator stops producing, and no goroutine is left behind.
+A goroutine that blocks forever on a send nobody reads is a leak. A pipeline that owns its channels and listens to its context does not leak.
