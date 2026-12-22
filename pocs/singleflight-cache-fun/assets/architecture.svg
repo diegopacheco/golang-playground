@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="850" viewBox="0 0 1400 850">
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;display=swap'); text{font-family:'Caveat',cursive;fill:#1e2235}</style>
+    <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3b4060"/></marker>
+  </defs>
+  <rect width="1400" height="850" fill="#fdfcf7"/>
+  <text x="700" y="56" font-size="48" font-weight="700" text-anchor="middle">singleflight-cache-fun architecture</text>
+
+  <g filter="url(#wobble)" stroke="#3b4060" stroke-width="2.5">
+    <rect x="450" y="95" width="500" height="140" rx="16" fill="#fff9c4"/>
+    <rect x="60" y="330" width="520" height="230" rx="16" fill="#e3f2fd"/>
+    <rect x="800" y="330" width="540" height="230" rx="16" fill="#ede7f6"/>
+    <rect x="60" y="640" width="400" height="170" rx="16" fill="#fff3e0"/>
+    <rect x="520" y="640" width="400" height="170" rx="16" fill="#fce4ec"/>
+    <rect x="980" y="640" width="360" height="170" rx="16" fill="#e8f5e9"/>
+  </g>
+
+  <g stroke="#3b4060" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M560 235 L340 326"/>
+    <path d="M580 445 L796 445"/>
+    <path d="M320 560 L280 636"/>
+    <path d="M900 560 L760 636"/>
+    <path d="M1160 560 L1160 636"/>
+  </g>
+
+  <text x="700" y="140" font-size="32" font-weight="700" text-anchor="middle">main.go</text>
+  <text x="700" y="180" font-size="23" text-anchor="middle">flags: -callers · -delay · -timeout</text>
+  <text x="700" y="212" font-size="23" text-anchor="middle">runs every scenario, prints one report</text>
+  <text x="320" y="375" font-size="32" font-weight="700" text-anchor="middle">internal/scenario</text>
+  <text x="320" y="415" font-size="23" text-anchor="middle">Stampede: N goroutines, one cold key</text>
+  <text x="320" y="447" font-size="23" text-anchor="middle">Forget: second caller during the load</text>
+  <text x="320" y="479" font-size="23" text-anchor="middle">Timeout: GetChan with a ctx deadline</text>
+  <text x="320" y="511" font-size="23" text-anchor="middle">builds a fresh store and cache each run</text>
+  <text x="1070" y="375" font-size="32" font-weight="700" text-anchor="middle">internal/cache</text>
+  <text x="1070" y="415" font-size="23" text-anchor="middle">map + RWMutex, lookup first</text>
+  <text x="1070" y="447" font-size="23" text-anchor="middle">Direct: every miss reads the store</text>
+  <text x="1070" y="479" font-size="23" text-anchor="middle">Deduped: group.Do / group.DoChan</text>
+  <text x="1070" y="511" font-size="23" text-anchor="middle">flight checks the cache again</text>
+  <text x="1070" y="543" font-size="23" text-anchor="middle">load uses context.WithoutCancel</text>
+  <text x="260" y="685" font-size="32" font-weight="700" text-anchor="middle">printReport</text>
+  <text x="260" y="725" font-size="23" text-anchor="middle">table: mode · hits · errors</text>
+  <text x="260" y="757" font-size="23" text-anchor="middle">shared error line</text>
+  <text x="260" y="789" font-size="23" text-anchor="middle">Forget and DoChan lines</text>
+  <text x="720" y="685" font-size="32" font-weight="700" text-anchor="middle">x/sync/singleflight</text>
+  <text x="720" y="725" font-size="23" text-anchor="middle">one call per key in flight</text>
+  <text x="720" y="757" font-size="23" text-anchor="middle">waiters share value and error</text>
+  <text x="720" y="789" font-size="23" text-anchor="middle">Forget drops the key</text>
+  <text x="1160" y="685" font-size="32" font-weight="700" text-anchor="middle">internal/store</text>
+  <text x="1160" y="725" font-size="23" text-anchor="middle">Slow: sleeps -delay per read</text>
+  <text x="1160" y="757" font-size="23" text-anchor="middle">atomic hit counter</text>
+  <text x="1160" y="789" font-size="23" text-anchor="middle">unknown key: ErrNotFound</text>
+  <text x="440" y="275" font-size="21" text-anchor="end">Config, Mode</text>
+  <text x="688" y="430" font-size="21" text-anchor="middle">Get · GetChan · Forget</text>
+  <text x="315" y="605" font-size="21" text-anchor="start">Rows, Wait</text>
+  <text x="815" y="605" font-size="21" text-anchor="end">Do(key, flight)</text>
+  <text x="1175" y="605" font-size="21" text-anchor="start">Get(ctx, key)</text>
+</svg>
