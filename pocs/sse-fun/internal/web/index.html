@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sse-fun</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", sans-serif; background: #f7f8fc; color: #1e2235; margin: 0; }
+  main { max-width: 760px; margin: 32px auto; padding: 0 20px; }
+  h1 { margin: 0 0 4px; font-size: 28px; }
+  p.sub { margin: 0 0 20px; color: #5a6078; }
+  .bar { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
+  .pill { padding: 4px 12px; border-radius: 999px; font-size: 14px; background: #e3e7f5; }
+  .pill.live { background: #d8f3e3; color: #1d6b3f; }
+  form { display: flex; gap: 8px; margin-bottom: 16px; }
+  input { flex: 1; padding: 10px 12px; border: 1px solid #c9cee3; border-radius: 8px; font-size: 15px; }
+  button { padding: 10px 18px; border: 0; border-radius: 8px; background: #4c5fd5; color: #fff; font-size: 15px; cursor: pointer; }
+  ul { list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid #e1e4f0; border-radius: 10px; }
+  li { display: flex; gap: 12px; padding: 10px 14px; border-bottom: 1px solid #eef0f7; font-size: 15px; }
+  li:last-child { border-bottom: 0; }
+  .id { color: #8a90a8; width: 40px; }
+  .kind { width: 80px; font-weight: 600; }
+  .tick .kind { color: #8a6d00; }
+  .message .kind { color: #4c5fd5; }
+</style>
+</head>
+<body>
+<main>
+  <h1>sse-fun</h1>
+  <p class="sub">Server-Sent Events from GET /events. Ticks every 2s, messages from POST /publish.</p>
+  <div class="bar">
+    <span id="state" class="pill">connecting</span>
+    <span id="clients" class="pill">clients: 0</span>
+  </div>
+  <form id="publish">
+    <input id="message" placeholder="type a message for every connected client" autocomplete="off">
+    <button type="submit">Publish</button>
+  </form>
+  <ul id="events"></ul>
+</main>
+<script>
+  const list = document.getElementById("events");
+  const state = document.getElementById("state");
+  const clients = document.getElementById("clients");
+  const source = new EventSource("/events");
+
+  function add(kind, ev) {
+    const li = document.createElement("li");
+    li.className = kind;
+    li.innerHTML = '<span class="id"></span><span class="kind"></span><span class="data"></span>';
+    li.querySelector(".id").textContent = "#" + ev.lastEventId;
+    li.querySelector(".kind").textContent = kind;
+    li.querySelector(".data").textContent = ev.data;
+    list.prepend(li);
+    while (list.children.length > 12) list.lastChild.remove();
+  }
+
+  async function refreshClients() {
+    const res = await fetch("/stats");
+    const body = await res.json();
+    clients.textContent = "clients: " + body.clients;
+  }
+
+  source.onopen = () => { state.textContent = "live"; state.className = "pill live"; refreshClients(); };
+  source.onerror = () => { state.textContent = "reconnecting"; state.className = "pill"; };
+  source.addEventListener("tick", (ev) => add("tick", ev));
+  source.addEventListener("message", (ev) => { add("message", ev); refreshClients(); });
+
+  document.getElementById("publish").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const input = document.getElementById("message");
+    if (!input.value.trim()) return;
+    await fetch("/publish", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: input.value }) });
+    input.value = "";
+  });
+</script>
+</body>
+</html>
