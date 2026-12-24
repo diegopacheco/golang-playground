@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
+  <rect width="900" height="260" rx="28" fill="#faf7ff"/>
+  <g fill="#e9d8fd" stroke="#6b46c1" stroke-width="4">
+    <rect x="40" y="100" width="56" height="60" rx="8"/>
+    <rect x="104" y="100" width="56" height="60" rx="8"/>
+    <rect x="168" y="100" width="56" height="60" rx="8"/>
+  </g>
+  <rect x="232" y="100" width="56" height="60" rx="8" fill="#ffffff" stroke="#6b46c1" stroke-width="4" stroke-dasharray="8 6"/>
+  <path d="M300 130 L350 130" stroke="#6b46c1" stroke-width="5"/>
+  <path d="M340 118 L354 130 L340 142" stroke="#6b46c1" stroke-width="5" fill="none"/>
+  <path d="M60 86 Q164 30 268 86" stroke="#b83280" stroke-width="4" fill="none"/>
+  <path d="M256 74 L270 88 L252 92" stroke="#b83280" stroke-width="4" fill="none"/>
+  <path d="M268 174 Q164 230 60 174" stroke="#b83280" stroke-width="4" fill="none"/>
+  <path d="M72 186 L58 172 L76 168" stroke="#b83280" stroke-width="4" fill="none"/>
+  <text x="380" y="140" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="72" font-weight="800" fill="#44337a">sync.Cond</text>
+  <text x="384" y="196" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="26" fill="#4a5568">wait in a for loop</text>
+</svg>
