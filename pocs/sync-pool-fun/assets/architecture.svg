@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="880" viewBox="0 0 1400 880">
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;display=swap'); text{font-family:'Caveat',cursive;fill:#1e2235}</style>
+    <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3b4060"/></marker>
+  </defs>
+  <rect width="1400" height="880" fill="#fdfcf7"/>
+  <text x="700" y="56" font-size="48" font-weight="700" text-anchor="middle">sync-pool-fun architecture</text>
+
+  <g filter="url(#wobble)" stroke="#3b4060" stroke-width="2.5">
+    <rect x="40" y="95" width="360" height="200" rx="16" fill="#fff3e0"/>
+    <rect x="520" y="95" width="360" height="200" rx="16" fill="#fff9c4"/>
+    <rect x="1000" y="95" width="360" height="200" rx="16" fill="#e8f5e9"/>
+    <rect x="120" y="380" width="540" height="210" rx="16" fill="#e3f2fd"/>
+    <rect x="820" y="380" width="460" height="210" rx="16" fill="#fce4ec"/>
+    <rect x="120" y="680" width="540" height="170" rx="16" fill="#ede7f6"/>
+  </g>
+
+  <g stroke="#3b4060" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M520 195 L404 195"/>
+    <path d="M880 195 L996 195"/>
+    <path d="M620 295 L460 376"/>
+    <path d="M780 295 L980 376"/>
+    <path d="M390 590 L390 676"/>
+  </g>
+
+  <text x="220" y="140" font-size="32" font-weight="700" text-anchor="middle">internal/record</text>
+  <text x="220" y="180" font-size="23" text-anchor="middle">Generate(n, bigEvery, size)</text>
+  <text x="220" y="212" font-size="23" text-anchor="middle">1 in N records: big note</text>
+  <text x="220" y="244" font-size="23" text-anchor="middle">same records both runs</text>
+  <text x="700" y="140" font-size="32" font-weight="700" text-anchor="middle">main.go</text>
+  <text x="700" y="180" font-size="23" text-anchor="middle">flags: -records · -big-every</text>
+  <text x="700" y="212" font-size="23" text-anchor="middle">-big-size · -max-cap</text>
+  <text x="700" y="244" font-size="23" text-anchor="middle">renders twice, hashes both</text>
+  <text x="1180" y="140" font-size="32" font-weight="700" text-anchor="middle">printReport</text>
+  <text x="1180" y="180" font-size="23" text-anchor="middle">allocs · bytes · time · sha256</text>
+  <text x="1180" y="212" font-size="23" text-anchor="middle">same output check</text>
+  <text x="1180" y="244" font-size="23" text-anchor="middle">Reset rule · dropped count</text>
+  <text x="390" y="425" font-size="32" font-weight="700" text-anchor="middle">internal/render</text>
+  <text x="390" y="465" font-size="23" text-anchor="middle">Write: JSON-like line via AvailableBuffer</text>
+  <text x="390" y="497" font-size="23" text-anchor="middle">Plain: new(bytes.Buffer) per record</text>
+  <text x="390" y="529" font-size="23" text-anchor="middle">Pooled: pool.Get, Write, WriteTo, Put</text>
+  <text x="390" y="561" font-size="23" text-anchor="middle">bufferPool interface: Get / Put</text>
+  <text x="1050" y="425" font-size="32" font-weight="700" text-anchor="middle">internal/measure</text>
+  <text x="1050" y="465" font-size="23" text-anchor="middle">runtime.GC, then MemStats</text>
+  <text x="1050" y="497" font-size="23" text-anchor="middle">Mallocs and TotalAlloc deltas</text>
+  <text x="1050" y="529" font-size="23" text-anchor="middle">time of one render pass</text>
+  <text x="390" y="725" font-size="32" font-weight="700" text-anchor="middle">internal/bufpool</text>
+  <text x="390" y="765" font-size="23" text-anchor="middle">sync.Pool of *bytes.Buffer</text>
+  <text x="390" y="797" font-size="23" text-anchor="middle">Put: cap &gt; max-cap: drop and count</text>
+  <text x="390" y="829" font-size="23" text-anchor="middle">Put: else Reset, then pool.Put</text>
+  <text x="460" y="182" font-size="21" text-anchor="middle">records</text>
+  <text x="940" y="182" font-size="21" text-anchor="middle">rows</text>
+  <text x="520" y="318" font-size="21" text-anchor="end">Plain / Pooled</text>
+  <text x="905" y="318" font-size="21" text-anchor="start">Run(render)</text>
+  <text x="405" y="640" font-size="21" text-anchor="start">Get · Put</text>
+</svg>
